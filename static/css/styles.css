@@ -110,6 +110,11 @@ body {
   width: 100%;
 }
 
+.page-main .card-actions.is-escaping::after {
+  content: "";
+  flex: 0 0 6rem;
+}
+
 .card-actions .btn-yes {
   position: relative;
   z-index: 1;

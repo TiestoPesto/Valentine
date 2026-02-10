@@ -6,6 +6,7 @@
   const MIN_SAFE_DISTANCE_PX = 130;
   const MOVE_COOLDOWN_MS = 65;
   const RANDOM_TRIES = 8;
+  const EXTRA_VERTICAL_RANGE_PX = 38; // ~10mm
 
   const btnNo = document.getElementById("btnNo");
   const container = document.querySelector(".card-actions");
@@ -30,6 +31,7 @@
     const centerX = noRect.left - containerRect.left + noRect.width / 2;
     const centerY = noRect.top - containerRect.top + noRect.height / 2;
 
+    container.classList.add("is-escaping");
     btnNo.classList.add("is-escaping");
     btnNo.style.left = `${centerX}px`;
     btnNo.style.top = `${centerY}px`;
@@ -53,21 +55,22 @@
     const margin = 10;
     const minCenterX = btnRect.width / 2 + margin;
     const maxCenterX = rect.width - btnRect.width / 2 - margin;
-    const minCenterY = btnRect.height / 2 + margin;
-    const maxCenterY = rect.height - btnRect.height / 2 - margin;
+    const minCenterY = btnRect.height / 2 + margin - EXTRA_VERTICAL_RANGE_PX;
+    const maxCenterY = rect.height - btnRect.height / 2 - margin + EXTRA_VERTICAL_RANGE_PX;
 
     const safeMaxX = Math.max(minCenterX, maxCenterX);
+    const safeMinY = Math.min(minCenterY, maxCenterY);
     const safeMaxY = Math.max(minCenterY, maxCenterY);
     const pointerX = avoidPointer ? avoidPointer.x - rect.left : null;
     const pointerY = avoidPointer ? avoidPointer.y - rect.top : null;
 
     let bestX = Math.random() * (safeMaxX - minCenterX) + minCenterX;
-    let bestY = Math.random() * (safeMaxY - minCenterY) + minCenterY;
+    let bestY = Math.random() * (safeMaxY - safeMinY) + safeMinY;
     let bestDistance = pointerX === null ? Number.POSITIVE_INFINITY : distance(bestX, bestY, pointerX, pointerY);
 
     for (let i = 0; i < RANDOM_TRIES; i += 1) {
       const candX = Math.random() * (safeMaxX - minCenterX) + minCenterX;
-      const candY = Math.random() * (safeMaxY - minCenterY) + minCenterY;
+      const candY = Math.random() * (safeMaxY - safeMinY) + safeMinY;
 
       if (pointerX === null) {
         bestX = candX;
@@ -96,6 +99,7 @@
   function unlockNoButton() {
     noButtonUnlocked = true;
     escapeActive = false;
+    container.classList.remove("is-escaping");
     btnNo.classList.remove("is-escaping");
     btnNo.style.left = "";
     btnNo.style.top = "";
