@@ -212,6 +212,19 @@ body {
   opacity: 0.85;
 }
 
+.site-credit {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  color: #8b3a6e;
+  opacity: 0.78;
+}
+
+.site-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .emoji-laugh-row {
   display: flex;
   justify-content: center;
