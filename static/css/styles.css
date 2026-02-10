@@ -10,16 +10,19 @@
 html {
   font-size: 18px;
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: "Segoe UI", "Georgia", serif;
   min-height: 100vh;
+  min-height: calc(100vh - env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: center;
   overflow-x: hidden;
   position: relative;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 /* ===== Фон главной страницы (фиолетовый) ===== */
@@ -41,15 +44,16 @@ body {
 .card-wrap {
   position: relative;
   z-index: 1;
-  padding: 1.5rem;
+  padding: 1rem;
   width: 100%;
   max-width: 420px;
+  margin: 0 auto;
 }
 
 .card {
   background: linear-gradient(160deg, rgba(255, 240, 245, 0.98) 0%, rgba(255, 228, 235, 0.98) 100%);
-  border-radius: 24px;
-  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
   text-align: center;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25),
               0 0 0 1px rgba(255, 255, 255, 0.2) inset;
@@ -96,18 +100,27 @@ body {
 
 .card-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
   justify-content: center;
   align-items: center;
-  min-height: 52px;
+  min-height: 90px;
   position: relative;
   padding: 0.5rem 0;
+  width: 100%;
 }
 
 .card-actions .btn-yes {
   position: relative;
   z-index: 1;
+  margin-right: 0;
+}
+
+.page-main .card-actions .btn-yes,
+.page-main .card-actions .btn-no {
+  width: 6rem;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 /* ===== Кнопки ===== */
@@ -115,6 +128,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0.75rem 1.75rem;
   border: none;
   border-radius: 999px;
@@ -124,6 +139,8 @@ body {
   text-decoration: none;
   transition: transform 0.2s, box-shadow 0.2s;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .btn:focus-visible {
@@ -145,12 +162,17 @@ body {
 .btn-no {
   background: linear-gradient(145deg, #9e9e9e, #757575);
   color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-no.is-escaping {
   position: absolute;
-  transition: left 0.25s ease-out, top 0.25s ease-out;
+  transition: left 0.18s linear, top 0.18s linear;
   z-index: 2;
 }
 
-.btn-no:hover {
+.btn-no:not(.is-escaping):hover {
   transform: scale(1.02);
 }
 
@@ -196,8 +218,88 @@ body {
 }
 
 /* ===== Адаптив ===== */
+@media (max-width: 768px) {
+  .card-wrap {
+    padding: 1rem max(1rem, env(safe-area-inset-left));
+  }
+
+  .card {
+    padding: 2rem 1.25rem;
+    border-radius: 18px;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+  }
+
+  .card-sub {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-hearts {
+    font-size: 2.2rem;
+  }
+}
+
 @media (max-width: 480px) {
-  html { font-size: 16px; }
-  .card { padding: 2rem 1.5rem; }
-  .card-title { font-size: 1.3rem; }
+  html {
+    font-size: 16px;
+  }
+
+  .card-wrap {
+    padding: 0.75rem max(0.75rem, env(safe-area-inset-left));
+  }
+
+  .card {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .card-sub {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-hearts {
+    font-size: 2rem;
+  }
+
+  .card-actions {
+    min-height: 92px;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .card-hint {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  html {
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 1.25rem 0.875rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
 }
