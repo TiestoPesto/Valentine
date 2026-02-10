@@ -91,6 +91,12 @@ body {
   margin-bottom: 0.5rem;
 }
 
+.card-title-emoji {
+  font-size: 4.8rem;
+  line-height: 1;
+  margin-bottom: 0.7rem;
+}
+
 .card-sub {
   color: #8b3a6e;
   font-size: 0.95rem;
@@ -189,6 +195,42 @@ body {
   opacity: 0.85;
 }
 
+.emoji-laugh-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.emoji-laugh {
+  display: inline-block;
+  font-size: 2.1rem;
+  animation: laughBounce 0.9s ease-in-out infinite;
+}
+
+.emoji-laugh:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.emoji-laugh:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes laughBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(0) rotate(8deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+}
+
 /* ===== Страница "Да" ===== */
 .page-yes {
   background: linear-gradient(145deg, #880e4f 0%, #ad1457 40%, #c2185b 100%);
@@ -266,6 +308,10 @@ body {
     line-height: 1.4;
   }
 
+  .card-title-emoji {
+    font-size: 4rem;
+  }
+
   .card-sub {
     font-size: 0.85rem;
     margin-bottom: 1rem;
@@ -301,6 +347,10 @@ body {
 
   .card-title {
     font-size: 1.1rem;
+  }
+
+  .card-title-emoji {
+    font-size: 3.5rem;
   }
 
   .btn {
