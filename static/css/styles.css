@@ -168,7 +168,7 @@ body {
 
 .btn-no.is-escaping {
   position: absolute;
-  transition: left 0.18s linear, top 0.18s linear;
+  transition: left 0.1s linear, top 0.1s linear;
   z-index: 2;
 }
 

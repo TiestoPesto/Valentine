@@ -2,6 +2,10 @@
   "use strict";
 
   const ATTEMPTS_NEEDED = 9;
+  const ESCAPE_TRIGGER_DISTANCE_PX = 95;
+  const MIN_SAFE_DISTANCE_PX = 130;
+  const MOVE_COOLDOWN_MS = 65;
+  const RANDOM_TRIES = 8;
 
   const btnNo = document.getElementById("btnNo");
   const container = document.querySelector(".card-actions");
@@ -12,6 +16,8 @@
   let attempts = 0;
   let noButtonUnlocked = false;
   let escapeActive = false;
+  let lastMoveAt = 0;
+  let lastPointer = null;
 
   function setHint(text) {
     if (!hintEl) return;
@@ -30,7 +36,16 @@
     btnNo.style.transform = "translate(-50%, -50%)";
   }
 
-  function moveNoButton() {
+  function distance(ax, ay, bx, by) {
+    return Math.hypot(ax - bx, ay - by);
+  }
+
+  function getNoCenterOnViewport() {
+    const r = btnNo.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  function moveNoButton(avoidPointer) {
     if (noButtonUnlocked || !escapeActive) return;
 
     const rect = container.getBoundingClientRect();
@@ -43,11 +58,38 @@
 
     const safeMaxX = Math.max(minCenterX, maxCenterX);
     const safeMaxY = Math.max(minCenterY, maxCenterY);
-    const x = Math.random() * (safeMaxX - minCenterX) + minCenterX;
-    const y = Math.random() * (safeMaxY - minCenterY) + minCenterY;
+    const pointerX = avoidPointer ? avoidPointer.x - rect.left : null;
+    const pointerY = avoidPointer ? avoidPointer.y - rect.top : null;
 
-    btnNo.style.left = `${x}px`;
-    btnNo.style.top = `${y}px`;
+    let bestX = Math.random() * (safeMaxX - minCenterX) + minCenterX;
+    let bestY = Math.random() * (safeMaxY - minCenterY) + minCenterY;
+    let bestDistance = pointerX === null ? Number.POSITIVE_INFINITY : distance(bestX, bestY, pointerX, pointerY);
+
+    for (let i = 0; i < RANDOM_TRIES; i += 1) {
+      const candX = Math.random() * (safeMaxX - minCenterX) + minCenterX;
+      const candY = Math.random() * (safeMaxY - minCenterY) + minCenterY;
+
+      if (pointerX === null) {
+        bestX = candX;
+        bestY = candY;
+        break;
+      }
+
+      const d = distance(candX, candY, pointerX, pointerY);
+      if (d > bestDistance) {
+        bestDistance = d;
+        bestX = candX;
+        bestY = candY;
+      }
+      if (d >= MIN_SAFE_DISTANCE_PX) {
+        bestX = candX;
+        bestY = candY;
+        break;
+      }
+    }
+
+    btnNo.style.left = `${bestX}px`;
+    btnNo.style.top = `${bestY}px`;
     btnNo.style.transform = "translate(-50%, -50%)";
   }
 
@@ -76,7 +118,7 @@
 
     const leftAttempts = ATTEMPTS_NEEDED - attempts;
     setHint(`«Нет» убегает... осталось попыток: ${leftAttempts}`);
-    moveNoButton();
+    moveNoButton(lastPointer);
   }
 
   function onNoClick(e) {
@@ -91,6 +133,20 @@
     registerAttempt();
   }
 
+  function onContainerPointerMove(e) {
+    if (!escapeActive || noButtonUnlocked) return;
+
+    lastPointer = { x: e.clientX, y: e.clientY };
+    const center = getNoCenterOnViewport();
+    const d = distance(center.x, center.y, e.clientX, e.clientY);
+    const now = Date.now();
+
+    if (d <= ESCAPE_TRIGGER_DISTANCE_PX && now - lastMoveAt >= MOVE_COOLDOWN_MS) {
+      lastMoveAt = now;
+      moveNoButton(lastPointer);
+    }
+  }
+
   function onNoTouchStart(e) {
     if (noButtonUnlocked) return;
     e.preventDefault();
@@ -100,4 +156,5 @@
   btnNo.addEventListener("click", onNoClick);
   btnNo.addEventListener("pointerenter", onNoPointerEnter);
   btnNo.addEventListener("touchstart", onNoTouchStart, { passive: false });
+  container.addEventListener("pointermove", onContainerPointerMove);
 })();
