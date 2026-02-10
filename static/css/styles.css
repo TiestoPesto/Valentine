@@ -1,0 +1,203 @@
+/* ===== Базовые стили ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", "Georgia", serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== Фон главной страницы (фиолетовый) ===== */
+.page-main {
+  background: linear-gradient(145deg, #4a1942 0%, #6b2d5c 35%, #8b3a6e 70%, #5c2a52 100%);
+  background-attachment: fixed;
+}
+
+.bg-shine {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 20%, rgba(255, 182, 193, 0.15), transparent 50%),
+              radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 192, 203, 0.1), transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Карточка ===== */
+.card-wrap {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(255, 240, 245, 0.98) 0%, rgba(255, 228, 235, 0.98) 100%);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25),
+              0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  position: relative;
+  animation: cardAppear 0.6s ease-out;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.card-hearts {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.9; }
+}
+
+.card-title {
+  color: #5c2a52;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.card-sub {
+  color: #8b3a6e;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.card-actions .btn-yes {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #8b3a6e;
+  outline-offset: 3px;
+}
+
+.btn-yes {
+  background: linear-gradient(145deg, #e91e63, #c2185b);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(233, 30, 99, 0.4);
+}
+
+.btn-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 28px rgba(233, 30, 99, 0.5);
+}
+
+.btn-no {
+  background: linear-gradient(145deg, #9e9e9e, #757575);
+  color: #fff;
+  position: absolute;
+  transition: left 0.25s ease-out, top 0.25s ease-out;
+  z-index: 2;
+}
+
+.btn-no:hover {
+  transform: scale(1.02);
+}
+
+.card-hint {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #8b3a6e;
+  min-height: 1.4em;
+  opacity: 0.85;
+}
+
+/* ===== Страница "Да" ===== */
+.page-yes {
+  background: linear-gradient(145deg, #880e4f 0%, #ad1457 40%, #c2185b 100%);
+  background-attachment: fixed;
+}
+
+.page-yes .card {
+  background: linear-gradient(160deg, rgba(255, 245, 248, 0.98), rgba(255, 228, 235, 0.98));
+}
+
+.page-yes .card-title {
+  font-size: 1.6rem;
+}
+
+.page-yes .card-actions {
+  justify-content: center;
+}
+
+.page-yes .btn-yes {
+  font-size: 1.2rem;
+  padding: 0.9rem 2rem;
+}
+
+/* ===== Страница "Нет" (после попыток) ===== */
+.page-no {
+  background: linear-gradient(145deg, #4a1942 0%, #6b2d5c 100%);
+  background-attachment: fixed;
+}
+
+.page-no .card-sub {
+  font-size: 1rem;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 480px) {
+  html { font-size: 16px; }
+  .card { padding: 2rem 1.5rem; }
+  .card-title { font-size: 1.3rem; }
+}
