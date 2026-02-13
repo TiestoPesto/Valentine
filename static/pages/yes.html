@@ -21,6 +21,9 @@
     <span class="float-heart">💗</span>
     <span class="float-heart">💞</span>
   </div>
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="../audio/Sting_-_Shape_Of_My_Heart_47835291.mp3" type="audio/mpeg" />
+  </audio>
   <main class="card-wrap">
     <article class="card">
       <div class="card-hearts">💕</div>
@@ -33,7 +36,6 @@
           muted
           playsinline
           preload="auto"
-          poster="../gifs/yes.gif"
           style="width: 100%; height: auto; border-radius: 14px; display: block;"
         >
           <source src="../gifs/yes.webm" type="video/webm" />
@@ -46,5 +48,25 @@
       <p class="site-credit">Разработано IT студией <a href="https://webzella.ru/" target="_blank" rel="noopener noreferrer">webzella.ru</a></p>
     </article>
   </main>
+  <script>
+    (function () {
+      var audio = document.getElementById("bgMusic");
+      if (!audio) return;
+      audio.volume = 0.7;
+      var played = false;
+      function tryPlay() {
+        if (played) return;
+        var p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () { played = true; }).catch(function () {});
+        } else {
+          played = true;
+        }
+      }
+      tryPlay();
+      document.body.addEventListener("click", tryPlay, { once: true });
+      document.body.addEventListener("touchstart", tryPlay, { once: true });
+    })();
+  </script>
 </body>
 </html>

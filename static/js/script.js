@@ -2,6 +2,16 @@
   "use strict";
 
   const ATTEMPTS_NEEDED = 9;
+  const HINT_TEXTS = [
+    "Подумай еще раз!",
+    "Ты точно хочешь отказаться?",
+    "Может, передумаешь?",
+    "Уверена?",
+    "Точно-точно?",
+    "Ещё раз подумай!",
+    "Последний шанс подумать!",
+    "Ну ладно...",
+  ];
   const ESCAPE_TRIGGER_DISTANCE_PX = 95;
   const MIN_SAFE_DISTANCE_PX = 130;
   const MOVE_COOLDOWN_MS = 65;
@@ -120,8 +130,8 @@
       return;
     }
 
-    const leftAttempts = ATTEMPTS_NEEDED - attempts;
-    setHint(`«Нет» убегает... осталось попыток: ${leftAttempts}`);
+    const hintIndex = Math.min(attempts - 1, HINT_TEXTS.length - 1);
+    setHint(HINT_TEXTS[hintIndex]);
     moveNoButton(lastPointer);
   }
 
